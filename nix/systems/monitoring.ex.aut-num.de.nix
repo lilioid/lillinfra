@@ -372,6 +372,7 @@
             "https://auth.hanse.de/"
             "https://git.hanse.de/"
             "https://argo.hanse.de/"
+            "https://miniflux.hanse.de/"
           ];
         };
         "object Host\"vesteralen.hanse.de\"" = {
