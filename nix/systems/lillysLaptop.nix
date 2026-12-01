@@ -41,7 +41,8 @@
   # this puts the system to sleep, wakes it after a delay and the hibernates it
   services.logind.settings.Login."HandleLidSwitch" = "sleep";
   systemd.sleep.settings.Sleep."HibernateDelaySec" = 1 * 60 * 60; # 1 hour
-
+  systemd.sleep.settings.Sleep."HibernateMode" = "shutdown";
+  
   # partitions and fileSystems
   disko.devices = {
     disk = {
@@ -285,7 +286,6 @@
   services.earlyoom.enable = true;
   services.resolved.enable = true;
   services.openssh.enable = true;
-  services.fprintd.enable = true;
   services.avahi = {
     enable = true;
     nssmdns4 = true;
