@@ -36,6 +36,7 @@ let
 
         "reboot")
           switch-nixos-raw boot --diff "''${TARGET_SYSTEM_CLOSURE}"
+          echo "The system is now rebooting to apply updates" | wall --nobanner
           systemctl start reboot-soon.timer
           ;;
       esac
