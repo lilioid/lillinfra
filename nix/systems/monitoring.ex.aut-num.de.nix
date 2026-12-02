@@ -366,6 +366,7 @@
           address = "212.12.50.232";
           address6 = "2a00:14b0:f001:100::e8";
           check_command = "hostalive";
+          vars.has_public_ssh = true;
           vars.http_vhosts = [
             "https://cloud.hanse.de/"
             "https://ntfy.hanse.de/"
@@ -379,6 +380,7 @@
           address = "212.12.50.228";
           address6 = "2a00:14b0:f001:100::e4";
           check_command = "hostalive";
+          vars.has_public_ssh = true;
           vars.http_vhosts = [
             "https://matrix.hanse.de/_matrix/federation/v1/version"
             "https://matrix.hanse.de/_matrix/client/versions"
