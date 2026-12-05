@@ -128,10 +128,15 @@ creation_rules:
     key_groups:
       - age: [ *lilly, *lillysLaptop, *lillysWorkstation ]
 
-  - path-regex: "nix/data/shared-secrets/backup.sops\\.yml"
+  - path_regex: "nix/data/shared-secrets/backup\\.sops\\.yml"
     key_groups:
       - age: [ *lilly, *lillysLaptop, *lillysWorkstation, *k8s-ctl-srv, *webhost-aut-num, *syncthing-aut-num ]
 
+  # opentofu secrets
+  - path_regex: "tofu/.+\\.sops\\..+"
+    key_groups:
+      - age: [ *lilly ]
+  
   # generic secrets
   - path_regex: "nix/data/(.+-)?secrets/.+.yml"
     key_groups:
@@ -144,4 +149,6 @@ creation_rules:
   - path_regex: "k8s/.+\\.secret\\..+"
     key_groups:
       - age: [ *lilly, *argocd ]
+
+
 

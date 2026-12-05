@@ -9,6 +9,23 @@ terraform {
       version = "0.2.0"
     }
   }
+
+  encryption {
+    key_provider "pbkdf2" "passphrase" {
+      passphrase = var.state_encryption_passphrase
+    }
+    method "aes_gcm" "aes_encryption" {
+      keys = key_provider.pbkdf2.passphrase
+    }
+    state {
+      enforced = true
+      method = method.aes_gcm.aes_encryption
+    }
+    plan {
+      enforced = true
+      method = method.aes_gcm.aes_encryption
+    }
+  }
 }
 
 provider "desec" {
