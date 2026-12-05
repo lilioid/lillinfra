@@ -294,11 +294,6 @@
     owner = "lilly";
     format = "binary";
   };
-  sops.secrets."age-key.txt" = {
-    sopsFile = ../data/shared-secrets/age-key.txt;
-    owner = "lilly";
-    format = "binary";
-  };
 
   # DO NOT CHANGE
   # this defines the first version of NixOS that was installed on the machine so that programs with non-migratable data files are kept compatible

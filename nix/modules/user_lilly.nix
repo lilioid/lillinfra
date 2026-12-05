@@ -120,6 +120,13 @@ in
         path = "/home/lilly/.kube/config";
         key = ""; # force sops-nix to output the whole file and not just extract one key from the yaml content
       };
+      secrets."age-key.txt" = lib.mkIf hasDevEnv {
+        sopsFile = ../data/shared-secrets/age-key.txt;
+        owner = "lilly";
+        format = "binary";
+        path = "/home/lilly/.config/sops/age/keys.txt";
+        key = ""; # force sops-nix to output the whole file and not just extract one key from the yaml content
+      };
     };
   };
 }
