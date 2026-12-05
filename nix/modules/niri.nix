@@ -73,11 +73,6 @@ in
 
     # use oo7 as secret-service provider
     services.oo7.enable = true;
-    # TODO: now there's probably an ssh agent missing
-
-    # use gnome-keyring but only for secret management. ssh-agent is running independently
-    # services.gnome.gnome-keyring.enable = true;
-    # services.gnome.gcr-ssh-agent.enable = false;
 
     # configure my preferred system fonts
     fonts = {
