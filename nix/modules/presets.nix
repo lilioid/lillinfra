@@ -27,7 +27,6 @@ in
 
     (lib.mkIf (cfg == "home-vm") {
       # boot config
-      boot.initrd.systemd.enable = true;
       boot.initrd.availableKernelModules = [
         "ahci"
         "xhci_pci"
@@ -166,7 +165,6 @@ in
       ];
 
       # boot config
-      boot.initrd.systemd.enable = true;
       boot.initrd.availableKernelModules = [
         "ata_piix"
         "uhci_hcd"

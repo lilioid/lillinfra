@@ -36,10 +36,6 @@
   #   enable = true;
   #   pkiBundle = "/etc/secureboot";
   # };
-  boot.initrd.systemd = {
-    enable = true;
-
-  };
   boot.kernel.sysctl = {
     "vm.swappiness" = 10;
   };
@@ -73,7 +69,7 @@
                 };
                 content = {
                   type = "btrfs";
-                  extraArgs = [ "--label=${ config.networking.hostName }" ];
+                  extraArgs = [ "--label=${config.networking.hostName}" ];
                   subvolumes = {
                     "/root" = {
                       mountpoint = "/";
