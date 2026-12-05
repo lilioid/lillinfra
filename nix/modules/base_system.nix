@@ -73,6 +73,18 @@
   programs.command-not-found.enable = false;
   networking.nftables.enable = lib.mkDefault true;
 
+  # use run0 instead of sudo
+  security.sudo.enable = false;
+  security.run0 = {
+    enable = true;
+    sudo-shim.enable = true;
+    persistentAuth.enable = true;
+    persistentAuth.enableRemote = true;
+  };  
+
+  # make user database purely nixos managed
+  users.mutableUsers = false;
+
   # derive sops key from ssh key if ssh is enable and configure host specific secrets
   sops.age.sshKeyPaths = lib.mkIf config.services.openssh.enable [ "/etc/ssh/ssh_host_ed25519_key" ];
   sops.defaultSopsFile = ../data/host-secrets + "/${config.networking.fqdnOrHostName}.yml";

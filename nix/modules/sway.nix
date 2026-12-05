@@ -10,10 +10,6 @@ let
   isUserEnabled = config.custom.user.enable;
 in
 {
-  imports = [
-    ./desktop_apps.nix
-  ];
-
   # option definitions
   options = with lib.options; {
     custom.sway = {

@@ -36,7 +36,6 @@ in
 
     environment.systemPackages = with pkgs; [
       nixpkgs-fmt
-      nixos-rebuild-ng
       sops
       git-crypt
       sequoia-sq
@@ -50,7 +49,6 @@ in
       direnv
       nodejs
       pnpm
-      bun
       python3
       uv
       kubectl
@@ -61,20 +59,14 @@ in
       sshuttle
       pre-commit
       openssl
-      # gleam
-      erlang
       terraform
       ietf-cli
-      sequoia-sq
       subnetcalc
       attic-client
       nil
       reuse
-      tig
-      go
       nix-output-monitor
       nvd
-      distrobox
       fzf
       findutils
       file

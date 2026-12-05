@@ -32,7 +32,6 @@
     configurationLimit = 10;
     editor = false;
   };
-  boot.initrd.systemd.enable = true;
   boot.kernel.sysctl = {
     "vm.swappiness" = 10;
   };
@@ -158,7 +157,6 @@
       ];
     };
 
-    sway.enable = true;
     niri = {
       enable = true;
       configOverride = rec {
@@ -267,7 +265,7 @@
   environment.systemPackages = with pkgs; [
     nixpkgs-fmt
     virt-manager
-    libreoffice-fresh
+    libreoffice
     prusa-slicer
     sops
     git-crypt

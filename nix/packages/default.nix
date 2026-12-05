@@ -104,9 +104,9 @@ let
     });
 
     # currently does not work because integration tests for pass fail
-    picard = pkgs-unstable.picard;
-    gram = pkgs-unstable.gram;
-    doggo = pkgs-unstable.doggo;
+    # picard = pkgs-unstable.picard;
+    # gram = pkgs-unstable.gram;
+    # doggo = pkgs-unstable.doggo;
     # gnupg = pkgs.callPackage
     #   (flake.inputs.nixpkgs + "/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix")
     #   { gnupg = pkgs.gnupg; };

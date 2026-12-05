@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  noctalia,
+  #noctalia,
   ...
 }:
 let
@@ -33,10 +33,6 @@ let
   };
 in
 {
-  imports = [
-    ./desktop_apps.nix
-  ];
-
   # option definitions
   options = with lib.options; {
     custom.niri = {
@@ -66,14 +62,22 @@ in
     qt.style = "adwaita";
     services.gvfs.enable = true;
 
+    # try to force programs into XDG compliance by explicitly setting
+    # XDG environment variables but pointing to their default locations
+    xdg.directories.enable = true;
+
     # noctalia requirements
     networking.networkmanager.enable = true;
     services.power-profiles-daemon.enable = true;
     services.upower.enable = true;
 
+    # use oo7 as secret-service provider
+    services.oo7.enable = true;
+    # TODO: now there's probably an ssh agent missing
+
     # use gnome-keyring but only for secret management. ssh-agent is running independently
-    services.gnome.gnome-keyring.enable = true;
-    services.gnome.gcr-ssh-agent.enable = false;
+    # services.gnome.gnome-keyring.enable = true;
+    # services.gnome.gcr-ssh-agent.enable = false;
 
     # configure my preferred system fonts
     fonts = {
@@ -118,203 +122,26 @@ in
       wl-mirror
     ];
 
+    programs.noctalia = {
+      enable = true;
+      recommendedServices.enable = true;
+    };
+
     #
     # user-specific settings rendered via home-manager
     #
     home-manager.users.lilly = lib.mkIf isUserEnabled {
-      imports = [
-        noctalia.homeModules.default
-      ];
+      # imports = [
+      #   noctalia.homeModules.default
+      # ];
 
       services.ssh-agent.enable = true;
       home.sessionVariables.SSH_AUTH_SOCK = "/run/user/1000/ssh-agent";
+      xdg.configFile."noctalia/config.toml".source = ../dotfiles/lilly/noctalia.toml;
 
-      programs.noctalia = {
-        enable = true;
-        settings = ../dotfiles/lilly/noctalia.toml;
-      };
-
-      # programs.noctalia-shell = {
+      # programs.noctalia = {
       #   enable = true;
-      #   settings = {
-      #     bar = {
-      #       barType = "simple";
-      #       position = "top";
-      #       density = "default";
-      #       showOutline = false;
-      #       showCapsule = true;
-      #       widgetSpacing = 6;
-      #       contentPadding = 2;
-      #       enableExclusionZoneInste = false;
-      #       marginVertical = 4;
-      #       marginHorizontal = 4;
-      #       frameThickness = 8;
-      #       frameRadius = 12;
-      #       outerCorners = false;
-      #       hideOnOverview = false;
-      #       displayMode = "always_visible";
-      #       widgets = {
-      #         left = [
-      #           {
-      #             id = "Workspace";
-      #             enableScrollWheel = true;
-      #             labelMode = "index";
-      #             occupiedColor = "none";
-      #             focusedColor = "primary";
-      #             showApplications = false;
-      #           }
-      #           {
-      #             id = "Clock";
-      #             formatHorizontal = "HH:mm ddd, dd.MM.yyyy";
-      #           }
-      #           {
-      #             id = "SystemMonitor";
-      #             showCpuUsage = true;
-      #             showMemoryUsage = true;
-      #             compactMode = false;
-      #             usePadding = true;
-      #           }
-      #         ];
-      #         center = [
-      #           {
-      #             id = "ActiveWindow";
-      #             maxWidth = 300;
-      #           }
-      #         ];
-      #         right = [
-      #           {
-      #             id = "MediaMini";
-      #             maxWidth = 200;
-      #           }
-      #           {
-      #             id = "Tray";
-      #             drawerEnabled = false;
-      #           }
-      #           {
-      #             id = "NotificationHistory";
-      #           }
-      #           {
-      #             id = "Battery";
-      #             displayMode = "icon-always";
-      #             hideIfNotDetected = true;
-      #             showPowerProfiles = true;
-      #           }
-      #           {
-      #             id = "Volume";
-      #             displayMode = "alwaysShow";
-      #           }
-      #           {
-      #             id = "Brightness";
-      #             displayMode = "alwaysShow";
-      #           }
-      #           {
-      #             id = "Bluetooth";
-      #           }
-      #           {
-      #             id = "Network";
-      #             displayMode = "alwaysShow";
-      #           }
-      #           {
-      #             id = "ControlCenter";
-      #           }
-      #         ];
-      #       };
-      #     };
-      #     general = {
-      #       avatarImage = "/home/lilly/Sync/ProfilePictures/poly_fox.jpg";
-      #       dimmerOpacity = 0;
-      #     };
-      #     ui = {
-      #       panelBackgroundOpacity = 1;
-      #     };
-      #     location = {
-      #       name = "Hamburg";
-      #     };
-      #     wallpaper = {
-      #       directory = "/home/lilly/Sync/Wallpapers";
-      #       viewMode = "browse";
-      #       setWallpaperOnAllMonitors = true;
-      #       skipStartupTransition = true;
-      #       linkLightAndDarkWallpapers = false;
-      #     };
-      #     appLauncher = {
-      #       enableClipboardHistory = false;
-      #       terminalCommand = "ghostty +new-window -e";
-      #       enableSettingsSearch = false;
-      #       enableSessionSearch = false;
-      #     };
-      #     controlCenter = {
-      #       shortcuts = {
-      #         left = [
-      #           { id = "Network"; }
-      #           { id = "Bluetooth"; }
-      #           { id = "PowerProfile"; }
-      #         ];
-      #         right = [
-      #           { id = "Notifications"; }
-      #           { id = "KeepAwake"; }
-      #           { id = "NightLight"; }
-      #           { id = "DarkMode"; }
-      #         ];
-      #       };
-      #       cards = [
-      #         {
-      #           id = "profile-card";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "shortcuts-card";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "audio-card";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "brightness-card";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "weather-card";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "media-sysmon-card";
-      #           enabled = true;
-      #         }
-      #       ];
-      #     };
-      #     dock = {
-      #       enabled = false;
-      #     };
-      #     desktopWidgets = {
-      #       enabled = false;
-      #     };
-      #     sessionMenu = {
-      #       showKeybinds = false;
-      #       largeButtonsStyle = false;
-
-      #     };
-      #     idle = {
-      #       enabled = true;
-      #       suspendTimeout = 0; # disable auto-suspend
-      #     };
-      #     colorSchemes = {
-      #       predefinedScheme = "Rose Pine";
-      #     };
-      #     templates = {
-      #       activeTemplates = [
-      #         {
-      #           id = "gtk";
-      #           enabled = true;
-      #         }
-      #         {
-      #           id = "ghostty";
-      #           enabled = true;
-      #         }
-      #       ];
-      #     };
-      #   };
+      #   settings = ../dotfiles/lilly/noctalia.toml;
       # };
 
       # set icon theme for gtk

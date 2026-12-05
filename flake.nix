@@ -3,22 +3,15 @@
 
   inputs = {
     # nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     # some helpers for writing flakes with less repetition
     systems.url = "github:nix-systems/default-linux";
 
-    # support for special hardware quirks
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    
-
     # dotfile (and user package) manager
     home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -34,11 +27,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # more output formats for nixos images
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # # more output formats for nixos images
+    # nixos-generators = {
+    #   url = "github:nix-community/nixos-generators";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # treeformat for specifying how to properly format files in this repo
     treefmt-nix = {
@@ -61,16 +54,16 @@
 
     # niri flake to configure niri natively via nixos options
     niri = {
-      url = "github:sodiboo/niri-flake";
+      url = "github:bugeats/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.nixpkgs-stable.follows = "nixpkgs";
     };
 
     # shell for niri
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell?ref=v5.6.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia-shell?ref=v5.6.0";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs =

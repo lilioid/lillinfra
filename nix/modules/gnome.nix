@@ -9,10 +9,6 @@ let
   cfg = config.custom.gnomeDesktop;
 in
 {
-  imports = [
-    ./desktop_apps.nix
-  ];
-
   options.custom.gnomeDesktop = with lib.options; {
     enable = mkEnableOption "gnome desktop environment with my custom config";
     backgroundLight = mkOption {
