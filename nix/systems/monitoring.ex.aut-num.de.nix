@@ -6,7 +6,6 @@
 }:
 {
   # boot config
-  boot.initrd.systemd.enable = true;
   boot.initrd.availableKernelModules = [
     "ata_piix"
     "uhci_hcd"
