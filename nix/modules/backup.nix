@@ -232,8 +232,8 @@ in
 
     systemd.timers."borgmatic" = {
       timerConfig = {
-        OnCalendar = "01:00";
-        RandomizedDelaySec = "1h";
+        OnCalendar = "00:00";
+        RandomizedDelaySec = "4h";
       };
     };
 
