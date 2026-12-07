@@ -60,6 +60,15 @@ overview {
 	zoom 0.800000
 }
 
+recent-windows {
+	binds {
+		Alt+Tab { next-window; }
+		Alt+Shift+Tab  { previous-window; }
+		Mod+Tab { next-window filter="app-id"; }
+		Mod+Shift+Tab { previous-window filter="app-id"; }
+	}
+}
+
 
 
 //
