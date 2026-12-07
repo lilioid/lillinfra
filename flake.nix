@@ -27,12 +27,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # # more output formats for nixos images
-    # nixos-generators = {
-    #   url = "github:nix-community/nixos-generators";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     # treeformat for specifying how to properly format files in this repo
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
@@ -50,13 +44,6 @@
     cookied = {
       url = "git+https://codeberg.org/lilly/cookied.git";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # niri flake to configure niri natively via nixos options
-    niri = {
-      url = "github:bugeats/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.nixpkgs-stable.follows = "nixpkgs";
     };
 
     sable-next = {

@@ -147,6 +147,7 @@
     devEnv.enable = true;
     user-syncthing.enable = true;
     hardware.enableNitrokey = true;
+    niri.enable = true;
     backup = {
       enable = true;
       destinations."rsync.net".path = "ssh://zh4525@zh4525.rsync.net/./backups/borg-repo";
@@ -155,36 +156,6 @@
         "/root"
         "/var/lib/sbctl"
       ];
-    };
-
-    niri = {
-      enable = true;
-      configOverride = rec {
-        outputs."eDP-1" = {
-          position.x = 0;
-          position.y = 0;
-          mode.height = 1800;
-          mode.width = 2880;
-          mode.refresh = 90.001;
-          scale = 1.5;
-          focus-at-startup = true;
-        };
-        outputs."LG Electronics 25BL56WY 911NTFA73947" = {
-          # CCCHH Werkstatt Monitor
-          position.x = 0;
-          position.y = -1500;
-          scale = 0.8;
-        };
-        outputs."LG Electronics 25BL56WY 911NTWG74041" = outputs."LG Electronics 25BL56WY 911NTFA73947";
-        outputs."Optoma Corporation Optoma WXGA Q7C6351C0097" = {
-          # Fux Turmzimmer
-          position.x = 0;
-          position.y = -1080;
-          mode.width = 1920;
-          mode.height = 1080;
-          mode.refresh = 59.940;
-        };
-      };
     };
 
     wg.profiles = {
@@ -260,6 +231,30 @@
       };
     };
   };
+
+  # extra niri config for monitor setup at home
+  home-manager.users.lilly.wayland.windowManager.niri.extraConfig = ''
+    output "eDP-1" {
+      mode "1800x2880@90.001"
+      scale 1.5
+      position x=0 y=0
+      focus-at-startup
+    }
+    // CCCHH Werkstatt Monitors
+    output "LG Electronics 25BL56WY 911NTFA73947" {
+      position x=0 y=-1500
+      scale 0.8
+    }
+    output "LG Electronics 25BL56WY 911NTWG74041" {
+      position x=0 y=-1500
+      scale 0.8
+    }
+    // Fux Turmzimmer Beamer
+    output "Optoma Corporation Optoma WXGA Q7C6351C0097" {
+      mode "1920x1080@59.940"
+      position x=0 y=-1080
+    }
+  '';
 
   # additional packages
   environment.systemPackages = with pkgs; [
