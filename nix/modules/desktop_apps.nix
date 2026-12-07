@@ -18,7 +18,7 @@ in {
     environment.systemPackages = with pkgs; [
       chromium
       element-desktop
-      cinny-desktop
+      sable-desktop
       telegram-desktop
       signal-desktop
       keepassxc

@@ -256,6 +256,7 @@
         "niri": "niri",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "sable-next": "sable-next",
         "sops-nix": "sops-nix",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix"
@@ -280,6 +281,26 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "type": "github"
+      }
+    },
+    "sable-next": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796560543,
+        "narHash": "sha256-MIyi+2MhG2Xt3h9gSKfj1mCFJSOBQbMcdReUTtnqLUw=",
+        "ref": "refs/heads/main",
+        "rev": "31040e9d2f18a4a9c56d49d6908814c4185571a7",
+        "revCount": 9304,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next.git"
       }
     },
     "sops-nix": {

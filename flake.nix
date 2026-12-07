@@ -59,11 +59,10 @@
       inputs.nixpkgs-stable.follows = "nixpkgs";
     };
 
-    # shell for niri
-    # noctalia = {
-    #   url = "github:noctalia-dev/noctalia-shell?ref=v5.6.0";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    sable-next = {
+      url = "git+https://git.sable.moe/SableClient/sable-next.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -73,6 +72,7 @@
       systems,
       treefmt-nix,
       cookied,
+      sable-next,
       ...
     }:
     let
@@ -91,6 +91,14 @@
         }
       );
 
+      sableOverlay = (final: prev: {
+        inherit (sable-next.outputs.packages."${prev.stdenv.hostPlatform.system}")
+          sable
+          sable-unwrapped
+          sable-desktop
+          sable-wasm-bindgen-cli;
+      });
+
       # instantiate nixpkgs for the given system, configuring this flake's overlay too
       mkPkgs =
         nixpkgs: system:
@@ -98,6 +106,7 @@
           localSystem = nixpkgs.lib.systems.systemToAttrs system;
           overlays = [
             lixOverlay
+            sableOverlay
             self.overlays.default
             cookied.overlays.default
           ];
