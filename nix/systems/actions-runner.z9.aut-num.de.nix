@@ -45,15 +45,23 @@
         server.connections.default.token_url = config.sops.secrets."forgejo-actions-runner/token".path;
       };
     };
+  };
 
+  # configure extra nix garbage collection for the runner store
+  systemd.services."runner-nix-gc" = {
+    description = "Runner Nix Garbage Collector";
+    serviceConfig.ExecStart = "${lib.getExe pkgs.nix} store gc";
+  };
+  systemd.timers."runner-nix-gc" = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;      
+    };
   };
 
   # provide registration token to runner
   sops.secrets."forgejo-actions-runner/token" = { };
-  # sops.secrets."forgejo-actions-runner/registration-token" = {};
-  # sops.templates."forgejo-actions-runner/tokenFile".content = ''
-  #   TOKEN=${config.sops.placeholder."forgejo-actions-runner/registration-token"}
-  # '';
 
   custom.autoUpgrade = {
     enable = true;
