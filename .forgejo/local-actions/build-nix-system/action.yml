@@ -15,8 +15,8 @@ inputs:
   attic_token:
     description: "Authentication token for interacting with attic"
     required: true
-  forgejo_token:
-    description: "API-Token to the local forgejo instance which can be used for package publishing"
+  forgejo_authorized_integration_audience:
+    description: "AUD claim for a preconfigured forgejo-authorized-integration that will be used for access-token generation"
     required: true
   store_path:
     description: "Path to a local store that is used during build and eval"
@@ -46,6 +46,9 @@ runs:
         fi
         if [[ ! -f /root/.nix-profile/bin/curl ]]; then
           nix profile add nixpkgs#curl
+        fi
+        if [[ ! -f /root/.nix-profile/bin/jq ]]; then
+          nix profile add nixpkgs#jq
         fi
 
     - name: Build system
@@ -80,20 +83,31 @@ runs:
         attic push lillinfra "${{ steps.build-system.outputs.system-path }}"
 
     - name: Publish system closure marker file as forgejo package
+      env:
+        AUD: "${{ inputs.forgejo_authorized_integration_audience }}"
       run: |
+        echo "Fetching forgejo auth token for publishing"
+        JWT=$( \
+          curl -sS --fail \
+          -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUD" \
+          | jq -r ".value" \
+        )
+        echo "::add-mask::$JWT"
+
         echo "Publishing forgejo package"
 
         # ensure that the package is deleted before immediately republishing it
         curl -sSL \
           -X "DELETE" \
-          -H "Authorization: Bearer ${{ inputs.forgejo_token }}" \
+          -H "Authorization: Bearer $JWT" \
           "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner }}/generic/nix-system-${{ inputs.system }}/latest/system-closure.txt"
 
         # publish the package which consists simply of a system-closure.txt file        
         echo "${{ steps.build-system.outputs.system-path }}" >./system-closure.txt
         curl -sSLf \
            -X "PUT" \
-          -H "Authorization: Bearer ${{ inputs.forgejo_token }}" \
+          -H "Authorization: Bearer $JWT" \
           --upload-file "./system-closure.txt" \
           "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner }}/generic/nix-system-${{ inputs.system }}/latest/system-closure.txt"
 
