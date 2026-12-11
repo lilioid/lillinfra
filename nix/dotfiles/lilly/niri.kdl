@@ -100,6 +100,7 @@ window-rule {
 	match app-id="^org\\.telegram\\.desktop$"
 	match app-id="^Element$"
 	match app-id="^signal$"
+	match app-id="^moe.sable.client$"
 	default-column-width {
 		proportion 0.666667
 	}
