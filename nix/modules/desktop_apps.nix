@@ -31,6 +31,7 @@ in {
       obsidian
       gnome-font-viewer
       feishin
+      jellyfin-mpv-shim
       picard
       gnome-connections
       openscad-unstable
