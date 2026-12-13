@@ -120,7 +120,7 @@
   # additional packages
   environment.systemPackages = with pkgs; [
     virt-manager
-    libreoffice-fresh
+    libreoffice
     evince
     mumble
     tree
