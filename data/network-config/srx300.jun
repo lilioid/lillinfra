@@ -1,4 +1,4 @@
-## Last commit: 2026-11-15 00:47:31 UTC by root
+## Last commit: 2026-12-14 10:44:18 CET by lilly
 version 25.4R1-S2.3;
 groups {
     auth {
@@ -26,14 +26,27 @@ groups {
 }
 apply-groups auth;
 system {
-    host-name srx300.home.internal;
+    host-name srx300;
     root-authentication {
         encrypted-password "$6$gw3Oj86D$yVWD5rp1iK69TQbgex829MGkYNoa80nl1mbnbn/XADglp./cDe5nODtUGEUw7f.ScBg8O1/bJk24AbjdLpqJo/"; ## SECRET-DATA
         ssh-ed25519 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzGnNKyn6jmVxig4SRnTBfpi6okPU2aOHPwFnAPTxJm lilly@lly.sh"; ## SECRET-DATA
     }
+    login {
+        user lilly {
+            uid 2000;
+            class super-user;
+            authentication {
+                ssh-ed25519 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPzGnNKyn6jmVxig4SRnTBfpi6okPU2aOHPwFnAPTxJm lilly@lly.sh"; ## SECRET-DATA
+            }
+        }
+        message "Welcome to srx300 at lillys home";
+    }
     services {
         ssh {
+            root-login deny;
             no-passwords;
+            protocol-version v2;
+            sftp-server;
         }
         dns {
             forwarders {
@@ -76,7 +89,9 @@ system {
         }
     }
     auto-snapshot;
+    domain-name home.internal;
     domain-search home.internal;
+    time-zone Europe/Berlin;
     name-server {
         9.9.9.9;
         149.112.112.112;
