@@ -4,7 +4,7 @@ namespace: immich
 
 images:
   - name: ghcr.io/immich-app/immich-server
-    newTag: "v3.4.2"
+    newTag: "v4.0.0"
   - name: ghcr.io/immich-app/immich-machine-learning
     newTag: "v3.4.2"
   - name: docker.io/valkey/valkey
