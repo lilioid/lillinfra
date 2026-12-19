@@ -149,9 +149,6 @@ input {
 	focus-follows-mouse max-scroll-amount="1%"
 	keyboard {
 		numlock
-		xkb {
-			layout "de"
-		}
 	}
 	touchpad {
 		accel-profile "adaptive"
