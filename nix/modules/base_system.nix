@@ -72,6 +72,7 @@
   documentation.nixos.options.warningsAreErrors = false;
   programs.command-not-found.enable = false;
   networking.nftables.enable = lib.mkDefault true;
+  networking.usePredictableInterfaceNames = lib.mkDefault false;
 
   # use run0 instead of sudo
   security.sudo.enable = false;
