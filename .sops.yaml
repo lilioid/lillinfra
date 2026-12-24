@@ -130,7 +130,7 @@ creation_rules:
 
   - path_regex: "nix/data/shared-secrets/backup\\.sops\\.yml"
     key_groups:
-      - age: [ *lilly, *lillysLaptop, *lillysWorkstation, *k8s-ctl-srv, *webhost-aut-num, *syncthing-aut-num ]
+      - age: [ *lilly, *lillysLaptop, *lillysWorkstation, *k8s-ctl-srv, *webhost-aut-num, *syncthing-aut-num, *db-aut-num ]
 
   # opentofu secrets
   - path_regex: "tofu/.+\\.sops\\..+"
