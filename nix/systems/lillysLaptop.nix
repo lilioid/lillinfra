@@ -234,11 +234,16 @@
 
   # extra niri config for monitor setup at home
   home-manager.users.lilly.wayland.windowManager.niri.extraConfig = ''
+    // Builtin Display
     output "eDP-1" {
       mode "1800x2880@90.001"
       scale 1.5
       position x=0 y=0
       focus-at-startup
+    }
+    // Beamer at home
+    output "PNP(XGM) XGIMI TV 0x00000001" {
+      mode "1920x1080@240.000"
     }
     // CCCHH Werkstatt Monitors
     output "LG Electronics 25BL56WY 911NTFA73947" {
